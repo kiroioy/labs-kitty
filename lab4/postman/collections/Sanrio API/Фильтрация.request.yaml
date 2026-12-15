@@ -1,0 +1,7 @@
+$kind: http-request
+name: Фильтрация по категории
+url: http://localhost:3000/characters?category=%D0%B7%D0%B0%D0%B9%D0%BA%D0%B0
+method: GET
+queryParams:
+  category: зайка
+order: 6000

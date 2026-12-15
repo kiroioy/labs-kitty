@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:3000/characters/{{characterId}}
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 204) {
+        pm.collectionVariables.set('characterId', '');
+      }
+    language: text/javascript
+order: 4829

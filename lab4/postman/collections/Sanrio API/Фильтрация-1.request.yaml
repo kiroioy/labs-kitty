@@ -1,0 +1,7 @@
+$kind: http-request
+name: Фильтрация по имени
+url: http://localhost:3000/characters?name=Demo%20Bunny%20Lab%204
+method: GET
+queryParams:
+  name: Demo Bunny Lab 4
+order: 7000

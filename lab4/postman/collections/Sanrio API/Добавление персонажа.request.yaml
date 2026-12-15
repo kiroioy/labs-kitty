@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:3000/characters
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Demo Bunny Lab 4",
+      "category": "зайка",
+      "shortDesc": "Персонаж для демонстрации ЛР4"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('characterId', String(pm.response.json().id));
+      }
+    language: text/javascript
+order: 2000
