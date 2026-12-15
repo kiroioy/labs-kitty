@@ -1,0 +1,138 @@
+/* общая палитра для фона, кнопок, карточек и сообщений */
+:root {
+    --sanrio-ink: #2d2a26;
+    --sanrio-white: #fff;
+    --sanrio-pink: #ff3366;
+    --sanrio-pink-hover: #ff5a84;
+    --sanrio-on-pink: #2d1320;
+    --sanrio-pink-ink: #ab224c;
+    --sanrio-pink-soft: #fff0f5;
+    --sanrio-pink-tint: #ffe3ed;
+    --sanrio-pink-fill: #ffd1e1;
+    --sanrio-pink-fill-hover: #ffc3d8;
+    --sanrio-pink-border: #f5a6bf;
+    --sanrio-card-border: #ffd1dc;
+    --sanrio-blue-ink: #156589;
+    --sanrio-blue-soft: #e8f4fd;
+    --sanrio-blue-tint: #d7edfb;
+    --sanrio-blue-border: #a6d2ed;
+}
+
+body {
+    font-family: 'Comfortaa Variable', cursive, sans-serif;
+    background-color: var(--sanrio-pink-soft);
+    color: var(--sanrio-ink);
+}
+
+.sanrio-title {
+    color: var(--sanrio-pink);
+    letter-spacing: 0.5px;
+}
+
+.sanrio-category {
+    color: var(--sanrio-blue-ink);
+}
+
+/* переменные bootstrap задают оформление обычных, нажатых и недоступных кнопок */
+.btn-sanrio,
+.btn-outline-sanrio,
+.sanrio-action {
+    --bs-btn-border-radius: 12px;
+    --bs-btn-color: var(--sanrio-pink-ink);
+    --bs-btn-bg: var(--sanrio-pink-soft);
+    --bs-btn-border-color: var(--sanrio-pink-border);
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-hover-bg: var(--sanrio-pink-tint);
+    --bs-btn-hover-border-color: var(--bs-btn-border-color);
+    --bs-btn-active-color: var(--bs-btn-hover-color);
+    --bs-btn-active-bg: var(--bs-btn-hover-bg);
+    --bs-btn-active-border-color: var(--bs-btn-hover-border-color);
+    --bs-btn-disabled-color: var(--bs-btn-color);
+    --bs-btn-disabled-bg: var(--bs-btn-bg);
+    --bs-btn-disabled-border-color: var(--bs-btn-border-color);
+}
+
+.btn-sanrio {
+    --bs-btn-font-weight: 700;
+    --bs-btn-bg: var(--sanrio-pink-fill);
+    --bs-btn-hover-bg: var(--sanrio-pink-fill-hover);
+}
+
+.sanrio-action-back {
+    --bs-btn-color: var(--sanrio-on-pink);
+    --bs-btn-bg: var(--sanrio-pink);
+    --bs-btn-border-color: var(--sanrio-pink);
+    --bs-btn-hover-bg: var(--sanrio-pink-hover);
+}
+
+.btn-sanrio:focus-visible,
+.btn-outline-sanrio:focus-visible,
+.sanrio-action:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* сетка сохраняет одинаковую ширину кнопок и переносит их в узкой карточке */
+.sanrio-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: 0.5rem;
+}
+
+.sanrio-action {
+    --bs-btn-padding-x: 0.25rem;
+    --bs-btn-padding-y: 0.45rem;
+    --bs-btn-font-size: 0.8125rem;
+    --bs-btn-font-weight: 700;
+    --bs-btn-line-height: 1.25;
+    --bs-btn-border-width: 1px;
+    min-height: 2.5rem;
+    white-space: nowrap;
+}
+
+.sanrio-action-edit {
+    --bs-btn-color: var(--sanrio-blue-ink);
+    --bs-btn-bg: var(--sanrio-blue-soft);
+    --bs-btn-border-color: var(--sanrio-blue-border);
+    --bs-btn-hover-bg: var(--sanrio-blue-tint);
+}
+
+.card-sanrio {
+    --bs-card-color: var(--sanrio-ink);
+    border: 1px solid var(--sanrio-card-border);
+    border-radius: 16px;
+}
+
+.card-img-wrapper {
+    background-color: var(--sanrio-pink-soft);
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.border-sanrio {
+    border-color: var(--sanrio-card-border) !important;
+}
+
+.alert-sanrio {
+    color: var(--sanrio-blue-ink);
+    background-color: var(--sanrio-blue-soft);
+    border: 1px solid var(--sanrio-blue-border);
+    border-radius: 12px;
+}
+
+.form-control:focus {
+    border-color: var(--sanrio-blue-ink);
+    box-shadow: 0 0 0 0.2rem var(--sanrio-blue-soft);
+}
+
+/* подсветку поиска заменяет тонкая серая рамка */
+#search-name:focus {
+    border-color: #9c9b9f;
+    box-shadow: none;
+}

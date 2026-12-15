@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:3000/characters/{{characterId}}
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "hobby": "Рисование"
+    }
+order: 4000
