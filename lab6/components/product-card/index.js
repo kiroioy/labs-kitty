@@ -1,3 +1,4 @@
+// рисует одну карточку в каталоге из переданных данных
 export class ProductCardComponent {
     constructor(parent) {
         this.parent = parent;
@@ -34,10 +35,12 @@ export class ProductCardComponent {
         this.parent.insertAdjacentHTML("beforeend", this.getHTML());
         const card = this.parent.lastElementChild;
 
+        // ключ data-field подсказывает, какой текст из карточки вставить в элемент
         for (const field of card.querySelectorAll("[data-field]")) {
             field.textContent = data[field.dataset.field] ?? "";
         }
 
+        // скрываем изображение, если путь отсутствует или файл не загрузился
         const image = card.querySelector("img");
         image.alt = data.name ?? "";
         if (data.src) {
@@ -47,6 +50,7 @@ export class ProductCardComponent {
             image.hidden = true;
         }
 
+        // передаём id выбранного персонажа обработчику страницы
         card.querySelector('[data-action="details"]').addEventListener("click", () => onDetails(data.id));
         card.querySelector('[data-action="edit"]').addEventListener("click", () => onEdit(data.id));
     }

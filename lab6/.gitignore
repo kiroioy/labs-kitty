@@ -1,2 +1,4 @@
+# зависимости устанавливаются из package-lock.json
 node_modules/
-dist/
+# собранные файлы хранятся на ветке lab4
+/public/

@@ -1,3 +1,4 @@
+/* общая палитра для фона, кнопок, карточек и сообщений */
 :root {
     --sanrio-ink: #2d2a26;
     --sanrio-white: #fff;
@@ -32,6 +33,7 @@ body {
     color: var(--sanrio-blue-ink);
 }
 
+/* переменные bootstrap задают оформление обычных, нажатых и недоступных кнопок */
 .btn-sanrio,
 .btn-outline-sanrio,
 .sanrio-action {
@@ -71,6 +73,7 @@ body {
     box-shadow: none;
 }
 
+/* сетка сохраняет одинаковую ширину кнопок и переносит их в узкой карточке */
 .sanrio-actions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
@@ -128,6 +131,7 @@ body {
     box-shadow: 0 0 0 0.2rem var(--sanrio-blue-soft);
 }
 
+/* подсветку поиска заменяет тонкая серая рамка */
 #search-name:focus {
     border-color: #9c9b9f;
     box-shadow: none;

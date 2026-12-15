@@ -4,7 +4,7 @@ import { CharacterFormPage } from "../character-form/index.js";
 import { getJSON } from "../../modules/ajax.js";
 import { getCharactersUrl } from "../../modules/charactersUrls.js";
 
-// главная страница
+// хранит состояние фильтров и показывает каталог по данным api
 export class MainPage {
     constructor(parent) {
         this.parent = parent;
@@ -12,15 +12,18 @@ export class MainPage {
         this.searchName = "";
     }
 
+    // передаём id карточки и действие для возврата к текущему списку
     clickCard(id) {
         const productPage = new ProductPage(this.parent, id, () => this.render());
         productPage.render();
     }
 
+    // без id форма открывается для добавления, с id — для редактирования
     openForm(id = null) {
         const formPage = new CharacterFormPage(this.parent, {
             id,
             onBack: () => this.render(),
+            // после сохранения показываем полный каталог, чтобы карточка была видна
             onSaved: () => this.clickHome()
         });
         formPage.render();
@@ -32,6 +35,7 @@ export class MainPage {
         this.render();
     }
 
+    // сбрасываем имя и категорию перед загрузкой полного списка
     clickHome() {
         this.currentCategory = "all";
         this.searchName = "";
@@ -83,9 +87,11 @@ export class MainPage {
             });
         });
         const input = this.parent.querySelector("#search-name");
+        // восстанавливаем поле поиска после перерисовки каталога
         input.value = this.searchName;
 
         this.parent.querySelector("#search-form").addEventListener("submit", (event) => {
+            // перехватываем отправку формы, чтобы поиск прошёл без перезагрузки
             event.preventDefault();
             this.searchName = input.value.trim();
             this.render();
@@ -99,11 +105,13 @@ export class MainPage {
         const container = this.parent.querySelector("#cards-container");
 
         try {
+            // передаём оба фильтра в api, сервер возвращает отобранные карточки
             const items = await getJSON(getCharactersUrl({
                 name: this.searchName,
                 category: this.currentCategory
             }));
 
+            // пропускаем ответ, если пользователь уже открыл другую страницу
             if (!container.isConnected) return;
 
             if (items.length === 0) {

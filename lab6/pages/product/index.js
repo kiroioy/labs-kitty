@@ -2,6 +2,7 @@ import { ProductDetailComponent } from "../../components/product-detail/index.js
 import { deleteRequest, getJSON } from "../../modules/ajax.js";
 import { getCharacterUrl } from "../../modules/charactersUrls.js";
 
+// загружает подробности одной карточки и управляет её удалением
 export class ProductPage {
     constructor(parent, id, onBack) {
         this.parent = parent;
@@ -30,11 +31,13 @@ export class ProductPage {
         deleteButton.addEventListener("click", async () => {
             if (!window.confirm(`Удалить карточку «${character.name}»?`)) return;
 
+            // блокируем кнопки до ответа сервера, чтобы запрос не отправился повторно
             buttons.forEach((button) => { button.disabled = true; });
             status.textContent = "Удаление персонажа…";
             status.hidden = false;
 
             try {
+                // после удаления возвращаемся в каталог, который заново запросит список
                 await deleteRequest(getCharacterUrl(this.id));
                 if (container.isConnected) this.onBack();
             } catch (error) {
@@ -54,6 +57,7 @@ export class ProductPage {
         container.textContent = "Загрузка персонажа…";
 
         try {
+            // запрашиваем одну запись по id и передаём её компоненту подробностей
             const character = await getJSON(getCharacterUrl(this.id));
             if (!container.isConnected) return;
 

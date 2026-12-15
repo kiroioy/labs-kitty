@@ -1,6 +1,7 @@
 import { getJSON, sendJSON } from "../../modules/ajax.js";
 import { getCharacterUrl, getCharactersUrl } from "../../modules/charactersUrls.js";
 
+// список ключей api, подписей и правил ввода переиспользуем при отрисовке и сохранении
 const fields = [
     { name: "name", label: "Имя персонажа", required: true },
     { name: "category", label: "Категория", required: true },
@@ -58,6 +59,7 @@ export class CharacterFormPage {
         `;
     }
 
+    // собираем тело запроса, при редактировании берём только изменённые поля
     getValues(form, isEditing) {
         const data = {};
         for (const { name, label, required } of fields) {
@@ -99,8 +101,10 @@ export class CharacterFormPage {
                     return;
                 }
 
+                // блокируем форму на время запроса, чтобы исключить повторное сохранение
                 fieldset.disabled = backButton.disabled = saveButton.disabled = true;
                 status.textContent = "Сохранение персонажа…";
+                // patch обновляет существующую запись, post создаёт новую
                 if (isEditing) {
                     await sendJSON("PATCH", getCharacterUrl(this.id), data);
                 } else {
@@ -126,6 +130,7 @@ export class CharacterFormPage {
             const character = await getJSON(getCharacterUrl(this.id));
             if (!form.isConnected) return;
 
+            // сохраняем исходные значения для сравнения и заполняем поля формы
             this.character = character;
             for (const { name } of fields) {
                 form.elements.namedItem(name).value = character[name] ?? "";

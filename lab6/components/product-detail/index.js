@@ -1,3 +1,4 @@
+// показывает полное описание персонажа и кнопки действий
 export class ProductDetailComponent {
     constructor(parent) {
         this.parent = parent;
@@ -38,6 +39,7 @@ export class ProductDetailComponent {
         this.parent.insertAdjacentHTML("beforeend", this.getHTML());
 
         const card = this.parent.lastElementChild;
+        // выводим значения как текст и ставим прочерк для отсутствующих полей
         for (const field of card.querySelectorAll("[data-field]")) {
             field.textContent = data[field.dataset.field] ?? "—";
         }
